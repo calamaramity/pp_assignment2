@@ -1,7 +1,7 @@
 // Please, before you do anything else, add your names here:
-// Group:    <Group number>
-// Member 1: Mykhailo Lykhohod: 2132532
-// Member 2: <Full name 2>: <Student number 2>
+// Group: 39
+// Member 1: Astrid Bergström: 2118009
+// Member 2: Mykhailo Lykhohod: 2132532
 
 include "assignment.dfy"
  
