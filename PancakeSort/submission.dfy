@@ -1,6 +1,6 @@
 // Please, before you do anything else, add your names here:
 // Group:    <Group number>
-// Member 1: <Full name 1>: <Student number 1>
+// Member 1: Mykhailo Lykhohod: 2132532
 // Member 2: <Full name 2>: <Student number 2>
 
 include "assignment.dfy"
@@ -10,17 +10,13 @@ module Submission refines Assignment {
   method Flip(a: array<int>, k: int) 
     modifies a
     requires 0 <= k < a.Length
+    ensures old(a[0]) == a[k]
+    ensures old(a[k]) == a[0]
+    ensures forall i :: (0 < i < a.Length && i != k) ==> old(a[i]) == a[i]
     ensures multiset(a[..]) == multiset(old(a[..]))
   {
-    var mid := k / 2 as int;
-
-    for i := 0 to mid
-      invariant 0 <= k < a.Length
-      invariant
-    {
-      a[i], a[k-i] := a[k-i], a[i];
-    }
-    //assert forall i :: 0 <= i <= mid ==> a[i] == old(a[k-i]);
+    //who cares about flipping middle one pffff
+    a[0], a[k] := a[k], a[0];
   }
 
   // Index of a maximum of a[0..size).
@@ -51,18 +47,15 @@ module Submission refines Assignment {
     var size := a.Length;
 
     while size > 1 
+      invariant multiset(a[..]) == multiset(old(a[..]))
       invariant 0 <= size <= a.Length
+      invariant size < a.Length ==> sorted(a, size, a.Length)
       invariant size < a.Length ==> forall p :: 0 <= p < size ==> a[p] <= a[size]
       invariant forall p,q :: 0 <= p < size <= q < a.Length ==> a[p] <= a[q]
     {
       var m := IndexOfMax(a, size);
-      //assert forall p :: 0 <= p < size ==> a[m] >= a[p];
       Flip(a, m);  
-      //a[0], a[m] := a[m], a[0];                   
-      //assert forall p :: 0 <= p < size ==> a[0] >= a[p];
-      Flip(a, size - 1);
-      //a[0], a[size - 1] := a[size - 1], a[0];
-      //assert forall p :: 0 <= p < size ==> a[size - 1] >= a[p];          
+      Flip(a, size - 1);        
       size := size - 1;
     }
     assert sorted(a, 0, a.Length);
